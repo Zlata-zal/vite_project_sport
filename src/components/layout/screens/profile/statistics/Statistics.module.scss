@@ -1,0 +1,31 @@
+
+
+@use '../../../../../assets/styles/_variables.scss' as variables;
+
+.wrapper{
+    display: flex;
+    justify-content: space-between;
+    align-content: space-between;
+
+    &.profile{
+        > .count .heading {
+            color: variables.$dark-purple;
+        }
+    }
+    > .count{
+        text-align: center;
+        width: 27%;
+        font-size: 24px;
+        @media (max-width: variables.$mobile) {
+            font-size: 18px;
+        }
+        .heading{
+            color: variables.$purple;
+            text-transform: capitalize;
+        }
+        .number{
+            font-weight: bold;
+            color: #fff;
+        }
+    }    
+}

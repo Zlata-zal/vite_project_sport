@@ -1,0 +1,30 @@
+@use '../../../../assets/styles/variables' as variables;
+
+.wrapperButton {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  > div{
+    width: 30%;
+    > button {
+        width: 90%;
+    }
+    &:last-child > button {
+        background-color: #20366b;
+        opacity: 0.8;
+        transition: opacity 0.15s ease;
+        &:hover {
+            background-color: #29478c;
+            opacity: 1;
+        }
+    }
+  }
+}
+.wrapper-inner-page {
+  display: flex;
+  justify-content: center; // центруем по горизонтали
+  align-items: center;     // если надо по вертикали
+  flex-direction: column;  // чтобы поля были столбиком
+  width: 100%;
+}

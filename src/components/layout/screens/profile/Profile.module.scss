@@ -1,0 +1,37 @@
+@use '../../../../assets/styles/variables' as variables;
+
+
+.before_after {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @media (max-width: variables.$mobile) {
+        width: 100%;
+        margin: 0 auto;
+    }
+    >div {
+        width: 50%;
+        text-align: center;
+        align-items: center;
+        margin-bottom: 4px;
+        @media (max-width: variables.$mobile) {
+            width: 100%;
+            
+        }
+    }
+    img{
+        width: 60%;
+        object-fit: cover;
+        aspect-ratio: 2 / 3; 
+        object-fit: cover;
+        border-radius: 20px;
+    }
+    .heading{
+        margin-bottom: 0.5rem;
+        margin-top: 0.5rem;
+    }
+}
+.center {
+    text-align: center;
+    margin: 6px 5px 18px;
+}

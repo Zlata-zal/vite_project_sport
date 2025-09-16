@@ -1,0 +1,1 @@
+export const getIconPath = (iconName) => `/uplouds/exercises/${iconName}.svg`

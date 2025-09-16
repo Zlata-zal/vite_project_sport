@@ -1,0 +1,28 @@
+@use '../../../../assets/styles/variables' as variables;
+
+
+.input {
+    background-color: variables.$dark-purple;
+    background-position: center;
+    border: 1px solid transparent;
+    color: variables.$white;
+    font-size: 16px;
+    padding: 14px;
+    border-radius: 10px;
+    margin-bottom: 0.7rem;
+    margin-left: 15rem;
+    outline: none;
+    width: 60%;
+    &:focus {
+        border-color: rgba(variables.$accent, 0.3);
+    }
+    &::placeholder {
+        color: #946e86;
+    }
+}
+.error {
+    color: rgb(103, 18, 18);
+    font-size: 1rem;
+    margin-bottom: 0.7rem;
+
+}

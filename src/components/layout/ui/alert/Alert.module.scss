@@ -1,0 +1,24 @@
+@use '../../../../assets//styles/variables' as variables;
+@use '../../../../assets/styles/animations' as animations;
+
+.alert {
+    width: 100%;
+    background-color: #5be7c4;
+    color: #252a34;
+    margin-bottom: 1rem;
+    animation: opacity 0.4s;
+    padding: 10px;
+    border-radius: 10px;
+
+    &.error {
+        background-color: #ff6b6b;
+        color: #fff;
+    }
+    &.info {
+        background-color: #1e90ff;
+    }
+    &.warning{
+        background-color: #ffcc00;
+        color: white;
+    }
+}
