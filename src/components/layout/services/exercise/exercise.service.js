@@ -2,13 +2,12 @@ import { $axios } from "../../../../api";
 import Cookies from "js-cookie";
 import { TOKEN } from "../../../../app.constants";
 
-const EXERCISES = '/exercises'
+export const EXERCISES = '/exercises'
 
 class ExerciseService {
     async getAll(){
         return $axios.get(EXERCISES)      
     }
-    // name, times, iconPath
     async create(body){
         return $axios.post(EXERCISES, body)      
     }
@@ -16,7 +15,7 @@ class ExerciseService {
         return $axios.put(`${EXERCISES}/${id}`, body)      
     }
     async delete(id,body){
-        return $axios.delete(`${EXERCISES}/${id}`)      
+        return $axios.delete(`${EXERCISES}/${id}`, body)      
     }
 
 

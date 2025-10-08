@@ -8,7 +8,7 @@ const SelectExercises = ({ control }) => {
     const { data, isLoading } = useListExercises()
 
     if (isLoading) return <Loader />
-
+    console.log(data);
     return (
         <Controller
             name="exerciseIds"
@@ -17,16 +17,16 @@ const SelectExercises = ({ control }) => {
                 const { value, onChange } = field
                 return (
                     <ReactSelect
-                        classNamePrefix="select2-selection"
-                        placeholder="Exercises..."
-                        title="Exercises"
-                        options={data.map(({ exercise }) => ({
-                            value: exercise.id,
-                            label: exercise.name
-                        }))}
-                        value={value}
-                        onChange={onChange}
-                        isMulti
+                    classNamePrefix="select2-selection"
+                    placeholder="Exercises..."
+                    title="Exercises"
+                    options={data.map((exercise) => ({
+                        value: exercise.id,
+                        label: exercise.name
+                    }))}
+                    value={value}
+                    onChange={onChange}
+                    isMulti
                     />
                 )
             }}

@@ -2,24 +2,23 @@ import { $axios } from "../../../../api";
 import Cookies from "js-cookie";
 import { TOKEN } from "../../../../app.constants";
 
-const WORKOUT = '/workouts'
+export const WORKOUTS = '/workouts'
 
 class WorkoutService {
     async getAll(){
-        return $axios.get(WORKOUT)      
+        return $axios.get(WORKOUTS)      
     }
     async getById(id){
-        return $axios.get(`${WORKOUT}/${id}`)      
+        return $axios.get(`${WORKOUTS}/${id}`)      
     }
-    // name, exerciseid
     async create(body){
-        return $axios.post(WORKOUT, body)      
+        return $axios.post(WORKOUTS, body)      
     }
     async update(id,body){
-        return $axios.put(`${WORKOUT}/${id}`, body)      
+        return $axios.put(`${WORKOUTS}/${id}`, body)      
     }
     async delete(id){
-        return $axios.delete(`${WORKOUT}/${id}`)      
+        return $axios.delete(`${WORKOUTS}/${id}`)      
     }
 
 

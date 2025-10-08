@@ -1,5 +1,4 @@
 import React from 'react'
-import styles from './NewWorkout.module.scss'
 
 import Layout from '../../Layout'
 
@@ -10,7 +9,7 @@ import { Controller } from 'react-hook-form'
 import { useNewWorkout } from './useNewWorkout'
 import { Link } from 'react-router-dom'
 import SelectExercises from './SelectExercises'
-
+import Alert from '../../ui/alert/Alert'
 
 const NewWorkout = () => {
 

@@ -1,4 +1,3 @@
-import React, { use } from 'react'
 import Layout from '../../Layout'
 import Button from '../../ui/button/Button'
 import Field from '../../ui/field/Field'
@@ -34,7 +33,7 @@ const Auth = () => {
             placeholder='password' 
           />
           <div className={styles.wrapperButton}>
-           <Button clickHandler={() => setType('email')}>Sign in</Button>
+           <Button clickHandler={() => setType('login')}>Sign in</Button>
            <Button clickHandler={() => setType('register')}>Sign up</Button>
           </div>
         </form>

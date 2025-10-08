@@ -10,16 +10,15 @@ const Router = () => {
     <BrowserRouter>
       <Routes>
         {routes.map((route) => {
-          if (route.isAuth && !isAuth) {
-            return false
-          }
-          return (
+          const canAccess = !route.isAuth || (route.isAuth && isAuth);
+          return canAccess ? (
             <Route
               key={route.path}
               path={route.path}
               element={route.element}
             />
-        )})}
+          ) : null;
+        })}
         <Route path="*" element={<NotFound />} />
       </Routes>
     </BrowserRouter>

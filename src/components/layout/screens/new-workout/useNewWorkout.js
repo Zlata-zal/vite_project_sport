@@ -1,6 +1,6 @@
 import WorkoutService from "../../services/workout/workout.service"
 import { useMemo } from "react"
-import { useMutation } from "react"
+import { useMutation } from '@tanstack/react-query'
 import { useForm } from "react-hook-form"
 
 export const useNewWorkout = () => {
@@ -27,7 +27,7 @@ export const useNewWorkout = () => {
 
 
     return useMemo(() => ({
-        register, handleSubmit, error, control, isSuccess, errors, isLoading
+        register, handleSubmit, error, control, isSuccess, errors, isLoading, onSubmit
     }), [errors, isSuccess, error, isLoading])
  
 }
