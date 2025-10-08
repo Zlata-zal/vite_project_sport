@@ -1,0 +1,60 @@
+import { faker } from '@faker-js/faker'
+import { hash, verify } from 'argon2'
+import asyncHandler from 'express-async-handler'
+import { prisma } from '../prisma.js'
+import { UserFields } from '../utils/user.utils.js'
+import { generateToken } from './generate-token.js'
+
+export const authUser = asyncHandler(async (req, res) => {
+  const { email, password } = req.body
+  console.log('Login attempt:', { email, password })
+
+  if (!email || !password) {
+    res.status(400)
+    throw new Error('Please provide email and password')
+  }
+
+  const user = await prisma.user.findUnique({ where: { email } })
+  console.log('User from DB:', user)
+  if (!user) {
+    res.status(401)
+    throw new Error('User not found')
+  }
+
+  const isValidPassword = await verify(user.password, password)
+  console.log('User from DB:', user)
+  if (!isValidPassword) {
+    res.status(401)
+    throw new Error('Invalid password')
+  }
+
+  const token = generateToken(user.id)
+  res.json({ user, token })
+})
+export const registerUser = asyncHandler(async (req, res) => {
+  const { email, password } = req.body
+
+  if (!email || !password) {
+    res.status(400)
+    throw new Error('Please provide email and password')
+  }
+
+  const existingUser = await prisma.user.findUnique({ where: { email } })
+  if (existingUser) {
+    res.status(400)
+    throw new Error('User already exists')
+  }
+
+  const user = await prisma.user.create({
+    data: {
+      email,
+      password: await hash(password),
+      name: faker.name.fullName(),
+      images: ['/images/before.jpg', '/images/after.jpg'],
+    },
+    select: UserFields,
+  })
+
+  const token = generateToken(user.id)
+  res.json({ user, token })
+})
